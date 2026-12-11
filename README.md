@@ -1,7 +1,16 @@
-# backend-observability-lab
+# Observability Lab
 
-Spring Actuator + Prometheus + Grafana로 운영 관측 파이프라인을 만든 실습 프로젝트입니다.
-대시보드만 띄우는 데서 그치지 않고, alert 드릴, false positive 점검, traffic 분리까지 직접 운영해봤어요.
+Spring Actuator·Prometheus·Grafana로 요청을 추적하고, 경보가 언제 울리고 언제 해제되는지 확인한 로컬 관측 실습입니다.
+
+[로컬 실행](#실행-방법) · [테스트](#테스트) · [프로젝트 둘러보기](viewer.html)
+
+| 보고 싶은 것 | 확인하는 곳 |
+| --- | --- |
+| 실패한 요청의 경로 | `X-Trace-Id`와 구조화 로그 |
+| 응답 지연과 오류 추이 | Prometheus 지표와 Grafana 대시보드 |
+| 경보가 평상시에도 울리는지 | 드릴과 정상 요청을 `traffic_type`으로 분리해 비교 |
+
+> 로컬 드릴에서는 지연을 발생시켜 경보를 확인하고, 트래픽을 정상으로 돌린 뒤 기준선으로 복귀하는지 확인합니다.
 
 ## 무엇을 해결했나
 
